@@ -1,8 +1,16 @@
-# Tube Archivist Scripts & Manager
+# Tube Archivist Companion
 
-Includes a [channel management GUI](manager/README.md) with archive statistics, channel rankings and a searchable channel directory, plus previews by channel, type and duration for deleting and ignoring selected videos. The **Import helpers** page also browses configured local directories and previews/applies the offline filename and JSON preparation steps.
+Use the [web manager](manager/README.md) to see which channels take up the most space, review videos by type and duration, and prepare local files for import. You can sort matches by size or duration before choosing which videos to delete and ignore.
 
-The original collection of Bash helpers used to prepare offline / archived YouTube videos for import into TubeArchivist. Written for Debian-like systems; should work in other Linux distributions with Bash and standard GNU utilities.
+## Screenshots
+
+![Archive overview with storage, duration, video types, download queue and watch progress](docs/screenshots/overview.png)
+
+*The desktop Overview shows a sample archive.* [View the other screenshots](docs/screenshots/).
+
+## Offline import scripts
+
+The Bash helpers prepare archived YouTube videos for import into Tube Archivist. They work on Debian and other Linux distributions with Bash and standard GNU utilities.
 
 ---
 

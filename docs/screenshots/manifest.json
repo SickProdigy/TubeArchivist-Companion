@@ -1,0 +1,64 @@
+{
+  "screenshots": [
+    {
+      "file": "overview.png",
+      "alt": "Archive overview with storage, duration, video types, download queue and watch progress",
+      "kind": "screenshot",
+      "source_label": "Companion in Chromium with sample archive data",
+      "captured": "2026-12-18",
+      "primary": true,
+      "public": true,
+      "width": 1440,
+      "height": 1029,
+      "sha256": "5fe5abdc86203cfa28bfc023dd45d04ebdd7ca6f33b2a7b45f27d733319ef258"
+    },
+    {
+      "file": "channels.png",
+      "alt": "Channel directory sorted by the combined number of streams and Shorts",
+      "kind": "screenshot",
+      "source_label": "Companion in Chromium with sample archive data",
+      "captured": "2026-12-18",
+      "primary": false,
+      "public": true,
+      "width": 1440,
+      "height": 1032,
+      "sha256": "6e3d12e5a6e60747e99b737f8cfd83d8acac8a15294c3fc179b4801d5c0eb052"
+    },
+    {
+      "file": "video-management.png",
+      "alt": "Video management showing streams longer than one hour sorted by file size",
+      "kind": "screenshot",
+      "source_label": "Companion in Chromium with sample archive data",
+      "captured": "2026-12-18",
+      "primary": false,
+      "public": true,
+      "width": 1440,
+      "height": 1192,
+      "sha256": "4e2ef8e2abc609612a3bac0b152837ba066c137c6b16a6ce42c40ce99a608825"
+    },
+    {
+      "file": "import-helpers.png",
+      "alt": "Import helpers for renaming local videos and preparing metadata files",
+      "kind": "screenshot",
+      "source_label": "Companion in Chromium with sample archive data",
+      "captured": "2026-12-18",
+      "primary": false,
+      "public": true,
+      "width": 1440,
+      "height": 1089,
+      "sha256": "5dd394c870f4e6360fe8ab7e7f1ab5bda95510ca2191ee03d8fa8362f9dbc8ac"
+    },
+    {
+      "file": "mobile-preview.png",
+      "alt": "Phone view of the video list with four streams selected and their combined size",
+      "kind": "screenshot",
+      "source_label": "Companion in Chromium with sample archive data",
+      "captured": "2026-12-18",
+      "primary": false,
+      "public": true,
+      "width": 390,
+      "height": 785,
+      "sha256": "a110206dce1d819b42101ba9edd845817736237ab0d8a293b4f573083b2bb52b"
+    }
+  ]
+}

@@ -21,3 +21,6 @@
 - Channel customization display reads native channel/global APIs and distinguishes
   explicit zero/false overrides from inheritance. Do not return unrelated global
   settings; mark inherited values unknown if the global API is unavailable.
+- Keep public browser captures in `docs/screenshots/` with sample archive data.
+  Refresh the affected images and manifest.json checksums after visible UI changes.
+  Only the desktop Overview is primary and embedded in the root README.
