@@ -1,0 +1,39 @@
+:root{color-scheme:dark;font:16px system-ui;background:#10151d;color:#e4eaf3}body{max-width:1400px;margin:40px auto;padding:0 20px}h1{margin-bottom:6px}p{color:#aab8cd}section{background:#192332;padding:20px;border-radius:12px;margin:24px 0}.filters{display:flex;gap:16px;flex-wrap:wrap;align-items:end}label{display:block}select,input,button{font:inherit;padding:10px;border-radius:6px;border:1px solid #52647c;background:#101923;color:inherit}select{max-width:100%}button{cursor:pointer;background:#285d9b}button:disabled{opacity:.4;cursor:default}.danger{background:#a23042}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:12px 6px;border-bottom:1px solid #334055}th{color:#aab8cd}.scroll{overflow:auto}#status{white-space:pre-wrap}input[type=number]{width:95px}input[type=checkbox]{width:20px;height:20px}a{color:#94c6ff}.actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header{display:flex;justify-content:space-between;gap:24px;align-items:center}header button{flex-shrink:0}.eyebrow{font-size:12px;letter-spacing:2px;color:#7fd5ce;font-weight:700}
+h2{font-size:21px;margin:28px 0 14px}
+section h2{margin:0 0 18px}
+.grow{flex:1}
+.actions label{min-width:0;max-width:100%}
+nav{
+  position:sticky;top:0;z-index:2;display:flex;gap:4px;
+  padding:6px 0;margin:14px 0 20px;background:#10151d;border-bottom:1px solid #334055;
+}
+nav a{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;padding:0 18px;border-radius:7px;
+  font-size:15px;font-weight:600;text-decoration:none;color:#b9c9df;
+}
+nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+nav a:hover{background:#1c2839;color:#fff}
+nav a[aria-current]{background:#193539;color:#90e8df;box-shadow:inset 0 -3px #66d5c9}
+nav a:focus-visible{outline:2px solid #94c6ff;outline-offset:1px}
+html{scroll-padding-top:74px}
+@media(max-width:900px){
+  header{align-items:start;flex-direction:column;gap:4px}
+  body{margin-top:24px}
+  .actions{gap:12px}
+}
+@media(max-width:760px){
+  body{padding:0 12px;margin-top:16px}
+  header h1{font-size:clamp(18px,5.7vw,24px);margin:0}
+  header .eyebrow,header p{display:none}
+  header button{font-size:14px;margin-top:8px}
+  .actions label.grow{flex-basis:100%}
+  section{padding:16px}
+  nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav a{font-size:14px;padding:0 4px;gap:6px}
+  html{scroll-padding-top:122px}
+}
+@media(max-width:420px){nav svg{display:none}}
+@media(max-width:350px){nav a{font-size:12px}}
+@media(max-height:450px){nav{position:static}html{scroll-padding-top:0}}

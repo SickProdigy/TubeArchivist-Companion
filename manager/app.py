@@ -246,6 +246,20 @@ def run_import_job(job):
             LOCK.release()
 
 
+PAGES = {'/': 'index.html', '/channels': 'index.html', '/videos': 'index.html', '/imports': 'imports.html'}
+
+
+def render_page(path):
+    folder = Path(__file__).parent
+    page = (folder / PAGES[path]).read_text()
+    menu = (folder / 'navigation.html').read_text()
+    active = f'href="{path}"'
+    menu = menu.replace(active, active + ' aria-current="page"')
+    return (page.replace('__COMMON_CSS__', (folder / 'common.css').read_text())
+                .replace('__NAVIGATION__', menu)
+                .replace('__CSRF__', CSRF))
+
+
 class Handler(BaseHTTPRequestHandler):
     def reply(self, status, value, content_type='application/json'):
         raw = value.encode() if isinstance(value, str) else json.dumps(value).encode()
@@ -273,10 +287,8 @@ class Handler(BaseHTTPRequestHandler):
         if not self.authenticated():
             return
         try:
-            if self.path == '/':
-                return self.reply(200, Path(__file__).with_name('index.html').read_text().replace('__CSRF__', CSRF), 'text/html; charset=utf-8')
-            if self.path == '/imports':
-                return self.reply(200, Path(__file__).with_name('imports.html').read_text().replace('__CSRF__', CSRF), 'text/html; charset=utf-8')
+            if self.path in PAGES:
+                return self.reply(200, render_page(self.path), 'text/html; charset=utf-8')
             if self.path == '/api/import/config':
                 return self.reply(200, {'roots': list(imports.roots()), 'template': {
                     'description': None, 'categories': None, 'tags': None,

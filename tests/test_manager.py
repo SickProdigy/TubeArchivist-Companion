@@ -5,6 +5,25 @@ from manager import app
 
 VIDEO = dict(youtube_id='abcdefghijk', title='Test', channel={'channel_id':'UC'+'x'*22,'channel_name':'Test'}, player={'duration':21601}, vid_type='streams')
 
+class NavigationTest(unittest.TestCase):
+    def test_main_menu_on_every_page(self):
+        for path in ('/', '/channels', '/videos', '/imports'):
+            with self.subTest(path=path):
+                page = app.render_page(path)
+                menu = page.split('<nav aria-label="Main menu">')[1].split('</nav>')[0]
+                self.assertEqual(menu.count('aria-current="page"'), 1)
+                self.assertIn(f'href="{path}" aria-current="page"', menu)
+                for destination in app.PAGES:
+                    self.assertIn(f'href="{destination}"', menu)
+                self.assertIn(app.CSRF, page)
+                self.assertNotIn('__COMMON_CSS__', page)
+                self.assertEqual('id="preview-import"' in page, path == '/imports')
+
+    def test_unknown_page_does_not_load_a_file(self):
+        with self.assertRaises(KeyError):
+            app.render_page('/../manager/app.py')
+
+
 class CleanupTest(unittest.TestCase):
     def test_ignore_is_verified_before_delete(self):
         events=[]

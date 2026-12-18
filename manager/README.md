@@ -57,6 +57,17 @@ ignore verification fails. Live acceptance should additionally check authenticat
 preview, rejected unauthenticated and CSRF requests, and post-delete archive/ignore
 state. Existing Bash import helpers remain independent of the manager.
 
+## Main menu
+
+Each menu item has a direct link. **Overview** (`/`) shows statistics, rankings
+and recent downloads. **Channels** (`/channels`) opens the searchable directory.
+**Video management** (`/videos`) shows filters, channel settings and preview results.
+**Import helpers** (`/imports`) opens the offline preparation tools.
+
+The first three views share the loaded archive data. Open a channel or type count
+to switch to Video management. Use Back to return to the same directory filters
+and page. Import helpers loads separately.
+
 ## Archive dashboard
 
 The landing page includes native Tube Archivist archive totals, active/inactive
@@ -160,5 +171,5 @@ Scan limits do not delete existing videos or prevent manually requested download
 
 The customization panel starts collapsed with a compact video/stream/Shorts scan
 summary. Expand it to inspect detailed overrides. Channel and type-count links
-collapse the panel and scroll to the video results after the preview finishes,
-rather than stopping at the management heading above the settings.
+collapse the panel and focus the results after the preview finishes if Video
+management is still open.
