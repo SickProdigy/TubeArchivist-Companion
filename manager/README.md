@@ -104,6 +104,16 @@ The video preview also supports **Streams + Shorts** together. These controls
 inspect and clean existing archived videos; they do not change channel download
 preferences or create an automatic deletion rule.
 
+### Review matching videos
+
+Video management shows separate Videos, Streams and Shorts counts for the whole
+channel, including zeros. **Preview matches** shows the search in progress and
+reports the result count, including when nothing matches the filters.
+
+Click **Size** or **Duration** to sort the full preview by bytes or seconds.
+The initial order is longest first. Click the active heading again to reverse
+the order. Sorting keeps your selections and does not rerun the search.
+
 ## Run offline import helpers in the GUI
 
 Open **Import helpers** from the archive navigation (`/imports`). Choose an

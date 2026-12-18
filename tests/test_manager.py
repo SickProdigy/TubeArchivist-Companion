@@ -61,12 +61,13 @@ class DashboardTest(unittest.TestCase):
             return {'key': {'channel': cid}, 'doc_count': count,
                     'media_size': {'value': size}, 'duration': {'value': duration},
                     'types': {'buckets': {
+                        'videos': {'doc_count': int(cid == 'a'), 'media_size': {'value': 200}, 'duration': {'value': 250}},
                         'streams': {'doc_count': 1, 'media_size': {'value': 100}, 'duration': {'value': 150}},
                         'shorts': {'doc_count': 0, 'media_size': {'value': 0}, 'duration': {'value': 0}}}},
                     'name': {'hits': {'hits': [{'_source': {'channel': {'channel_name': name}}}]}}}
         requests=[]
         pages = [
-            {'buckets': [bucket('a', 'A', 2, 300, 400)], 'after_key': {'channel': 'a'}},
+            {'buckets': [bucket('a', 'A', 3, 300, 400)], 'after_key': {'channel': 'a'}},
             {'buckets': [bucket('orphan', 'Orphan', 1, 50, 60)]}]
         def fake_es(path, method, body):
             import copy
@@ -80,7 +81,13 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(rows['a']['streams_count'],1)
         self.assertEqual(rows['a']['streams_size'],100)
         self.assertEqual(rows['a']['streams_duration'],150)
-        self.assertEqual(rows['a']['mixed_percent'],50)
+        self.assertAlmostEqual(rows['a']['mixed_percent'],100/3)
+        # An unclassified item must not inflate the count shown for Videos.
+        self.assertEqual(rows['a']['videos_count'],1)
+        self.assertEqual(rows['empty']['videos_count'],0)
+        self.assertEqual(rows['orphan']['videos_count'],0)
+        self.assertEqual(requests[0]['aggs']['channels']['aggs']['types']['filters']['filters']['videos'],
+                         {'term': {'vid_type': 'videos'}})
         self.assertEqual(rows['a']['shorts_count'],0)
         self.assertEqual(rows['empty']['mixed_count'],0)
         self.assertEqual(rows['empty']['streams_percent'],0)
