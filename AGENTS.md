@@ -18,6 +18,12 @@
   Restrict directory browsing to `IMPORT_ROOTS`, refuse symlinks/collisions/stale
   previews, preserve unrelated JSON and back up original sidecars before changes.
   Never test file mutation on owner media: use task-owned fixture directories.
+- Tube Archivist v0.6.1 validates media requests independently of the index.
+  Offline channels need a UC prefix plus 22 URL-safe ID characters and videos
+  need 11. Verify authenticated byte ranges and thumbnails after indexing.
+  The native scanner is flat and may convert or remove staged files. Keep
+  originals read-only and verify copies against supplied checksums. Distinct
+  recordings can share a YouTube ID, so compare file hashes before deduplicating.
 - Channel customization display reads native channel/global APIs and distinguishes
   explicit zero/false overrides from inheritance. Do not return unrelated global
   settings; mark inherited values unknown if the global API is unavailable.
